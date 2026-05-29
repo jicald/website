@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【屋号・会社名】| オフィシャルサイト</title>
+    <!-- 信頼感のある綺麗なフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1a365d; /* 信頼のネイビー */
+            --accent-color: #c5a880;  /* 高級感のゴールド */
+            --text-color: #333333;
+            --bg-light: #f7fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-color);
+            line-height: 1.8;
+            background-color: #ffffff;
+        }
+
+        /* 画像が枠からはみ出ないための共通設定 */
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 縦横比を保ったまま綺麗に切り抜く */
+            display: block;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- メインビジュアル（背景にうっすら写真を入れる） --- */
+        .hero {
+            position: relative;
+            color: #fff;
+            padding: 140px 5%;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* メインビジュアルの背景写真（暗めのフィルターを重ねて文字を読みやすくする） */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.9) 0%, rgba(42, 67, 101, 0.85) 100%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            font-weight: 300;
+        }
+
+        /* --- 共通セクション構造 --- */
+        section {
+            padding: 80px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* --- 事業内容（カードの上部に写真が載るスタイル） --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-top: 4px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-img-wrapper {
+            width: 100%;
+            height: 200px; /* 画像の高さ */
+            background-color: #edf2f7;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- 会社概要（横にイメージ写真が並ぶスタイル） --- */
+        .about-layout {
+            display: flex;
+            gap: 40px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .about-img-wrapper {
+            flex: 1;
+            min-height: 300px;
+            background-color: #edf2f7;
+        }
+
+        .about-info {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .info-table th {
+            width: 30%;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        /* --- お問い合わせ --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2a4365;
+        }
+
+        /* --- フッター --- */
+        footer {
+            background: var(--primary-color);
+            color: #a0aec0;
+            text-align: center;
+            padding: 30px 5%;
+            font-size: 0.8rem;
+        }
+
+        /* レスポンシブ（スマホ表示の切り替え） */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; padding-top: 20px; }
+            .about-layout { flex-direction: column; } /* 写真と表を縦並びにする */
+            .about-img-wrapper { min-height: 200px; }
+            .about-info { padding: 20px; }
+            .info-table th, .info-table td { display: block; width: 100%; }
+            .info-table th { padding-bottom: 0; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ヘッダー -->
+    <header>
+        <div class="logo">【屋号・会社名】</div>
+        <nav>
+            <a href="#services">事業内容</a>
+            <a href="#about">概要</a>
+            <a href="#contact">お問い合わせ</a>
+        </nav>
+    </header>
+
+    <!-- 2. メインビジュアル -->
+    <div class="hero">
+        <!-- 背景写真：現状はビジネスっぽいダミー画像（差し替え可能） -->
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="オフィス背景">
+        </div>
+        <div class="hero-overlay"></div>
+        <h1>確かな技術と、誠実な対応で。<br>理想の未来をカタチにする。</h1>
+        <p>私たちは、お客様のビジネスに寄り添うパートナーです。</p>
+    </div>
+
+    <!-- 3. 事業内容セクション（各カードに写真枠） -->
+    <section id="services">
+        <h2 class="section-title">事業内容</h2>
+        <div class="services-grid">
+            
+            <!-- カード 1 -->
+            <div class="service-card">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="ヒアリング">
+                </div>
+                <div class="service-content">
+                    <h3>01. 丁寧なヒアリング</h3>
+                    <p>お客様のお悩みやご要望をじっくりとお伺いし、最適なプランをご提案いたします。初めての方でもご安心ください。</p>
+                </div>
+            </div>
+
+            <!-- カード 2 -->
+            <div class="service-card">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="高品質">
+                </div>
+                <div class="service-content">
+                    <h3>02. 高品質なサービス</h3>
+                    <p>細部までこだわった確かなクオリティを提供します。実績に基づいたノウハウで、安定した成果をお届けします。</p>
+                </div>
+            </div>
+
+            <!-- カード 3 -->
+            <div class="service-card">
+                <div class="service-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80" alt="アフターフォロー">
+                </div>
+                <div class="service-content">
+                    <h3>03. 充実のアフターフォロー</h3>
+                    <p>納品して終わりではなく、その後の運用やトラブルの際にも迅速にサポート。長きにわたる信頼関係を大切にします。</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. 概要セクション（表の横に大きくイメージ写真） -->
+    <section id="about">
+        <h2 class="section-title">会社概要 / プロフィール</h2>
+        <div class="about-layout">
+            
+            <!-- 左側（スマホでは上）：イメージ写真枠（例：オフィス、外観、または代表の顔写真など） -->
+            <div class="about-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="会社イメージ">
+            </div>
+
+            <!-- 右側（スマホでは下）：プロフィール表 -->
+            <div class="about-info">
+                <table class="info-table">
+                    <tr>
+                        <th>名称</th>
+                        <td>【ここに名前や会社名を入力】</td>
+                    </tr>
+                    <tr>
+                        <th>設立 / 創業</th>
+                        <td>【20XX年 X月】</td>
+                    </tr>
+                    <tr>
+                        <th>代表者</th>
+                        <td>【代表の名前】</td>
+                    </tr>
+                    <tr>
+                        <th>事業内容</th>
+                        <td>【簡単な事業説明や職種を記入】</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. お問い合わせセクション -->
+    <section id="contact">
+        <h2 class="section-title">お問い合わせ</h2>
+        <div class="contact-form">
+            <form action="https://formspree.io/f/your-id" method="POST">
+                <div class="form-group">
+                    <label for="name">お名前（必須）</label>
+                    <input type="text" id="name" name="name" required placeholder="山田 太郎">
+                </div>
+                <div class="form-group">
+                    <label for="email">メールアドレス（必須）</label>
+                    <input type="email" id="email" name="email" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">お問い合わせ内容（必須）</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="ご相談内容をご記入ください。"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">この内容で送信する</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 6. フッター -->
+    <footer>
+        <p>&copy; 2026 【屋号・会社名】 All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
